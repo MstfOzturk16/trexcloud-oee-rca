@@ -1,0 +1,30 @@
+# Veri seti (2.2 GB — git-ignored, ayrıca indir)
+uludag_hackathon_dataset/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.Python
+
+# Geçici analiz scriptleri
+analysis/_explore_*.py
+analysis/_tani_*.py
+analysis/check_encoding*.py
+analysis_availability.py
+check_encoding*.py
+pptx_content.txt
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+venv/
+.venv/

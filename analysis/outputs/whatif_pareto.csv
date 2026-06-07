@@ -1,0 +1,6 @@
+kategori,sinyal,olay,saat,yuzde,kumulatif
+System Offline,System Offline,3948,14901.0,43.7,43.7
+Duruş,IsNotRunning,15199,9695.0,28.4,72.1
+Duruş,RUN_STATUS_START__GetRunStartStatus,12416,7890.0,23.1,95.3
+Duruş,AutoCycle,528,1606.0,4.7,100.0
+İş Bekliyor,M30 Duruş,1,0.0,0.0,100.0

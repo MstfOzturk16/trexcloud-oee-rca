@@ -1,0 +1,72 @@
+[
+  {
+    "olay_no": 1,
+    "m1_mes_utc": "2026-01-12 07:47:00",
+    "m2_mes_utc": "2026-01-12 07:59:00",
+    "gecikme_dk": 12.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -11.8,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 2,
+    "m1_mes_utc": "2026-01-27 07:43:00",
+    "m2_mes_utc": "2026-01-27 07:56:00",
+    "gecikme_dk": 13.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -8.4,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 3,
+    "m1_mes_utc": "2026-02-19 07:40:00",
+    "m2_mes_utc": "2026-02-19 07:52:00",
+    "gecikme_dk": 12.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -13.6,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 4,
+    "m1_mes_utc": "2026-03-04 07:46:00",
+    "m2_mes_utc": "2026-03-04 07:48:00",
+    "gecikme_dk": 2.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -8.9,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 5,
+    "m1_mes_utc": "2026-03-26 07:40:00",
+    "m2_mes_utc": "2026-03-26 08:09:00",
+    "gecikme_dk": 29.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -6.2,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 6,
+    "m1_mes_utc": "2026-03-27 07:41:00",
+    "m2_mes_utc": "2026-03-27 07:43:00",
+    "gecikme_dk": 2.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -7.8,
+    "m2_arasi_alarm_sayisi": 0
+  },
+  {
+    "olay_no": 7,
+    "m1_mes_utc": "2026-04-14 07:34:00",
+    "m2_mes_utc": "2026-04-14 07:47:00",
+    "gecikme_dk": 13.0,
+    "m1_nw_alarm_ts": "bulunamadı",
+    "m2_nw_alarm_ts": "bulunamadı",
+    "nw_mes_fark_sn": -57.1,
+    "m2_arasi_alarm_sayisi": 0
+  }
+]

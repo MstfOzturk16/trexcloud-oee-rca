@@ -1,0 +1,24 @@
+{
+  "senaryo": {
+    "makine": "Makine 1",
+    "sinyal": "IsNotRunning",
+    "azalt_pct": 30,
+    "kurtarilan_saat": 478.4,
+    "A_once": 0.4,
+    "A_sonra": 0.538,
+    "dA_puan": 13.8,
+    "OEE_once": 0.0137,
+    "OEE_sonra": 0.0184,
+    "dOEE_puan": 0.47
+  },
+  "finansal": {
+    "ekstra_parca": 14352,
+    "brut_kazanc_TL": 172224,
+    "net_fayda_TL": 170724,
+    "varsayim": {
+      "parca_basi_kar_marji_TL": 12.0,
+      "ortalama_parca_per_saat": 30.0,
+      "mudahale_maliyeti_TL": 1500.0
+    }
+  }
+}

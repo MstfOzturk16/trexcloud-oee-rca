@@ -1,0 +1,113 @@
+{
+  "cascade_ozeti": {
+    "toplam_olay": 7,
+    "cascade_tarihleri": [
+      "2026-01-12",
+      "2026-01-27",
+      "2026-02-19",
+      "2026-03-04",
+      "2026-03-26",
+      "2026-03-27",
+      "2026-04-14"
+    ],
+    "ort_m1_m2_gecikme_dk": 11.9,
+    "min_gecikme_dk": 2,
+    "max_gecikme_dk": 29,
+    "saat_aralik_yerel": "07:34–07:47",
+    "sistemik_not": "Hep vardiya başı, ortak hava sistemi sabah yetersiz",
+    "oruntu_tutarliligi": "7/7 olay aynı imza",
+    "aylik_frekans": {
+      "2026-01": 2,
+      "2026-02": 1,
+      "2026-03": 3,
+      "2026-04": 1
+    },
+    "frekans_trendi_notu": "Mart 2026'da 3 olay (26-27 ard arda) — frekans artış trendi. Ocak: 2, Şubat: 1, Mart: 3, Nisan: 1"
+  },
+  "olay_detay": [
+    {
+      "tarih": "2026-01-12",
+      "saat": "07:47",
+      "m1_m2_dk": 12,
+      "m1_stop_saat": 0.05,
+      "m2_stop_saat": 0.168
+    },
+    {
+      "tarih": "2026-01-27",
+      "saat": "07:43",
+      "m1_m2_dk": 13,
+      "m1_stop_saat": 0.268,
+      "m2_stop_saat": 1.207
+    },
+    {
+      "tarih": "2026-02-19",
+      "saat": "07:40",
+      "m1_m2_dk": 12,
+      "m1_stop_saat": 0.168,
+      "m2_stop_saat": 0.654
+    },
+    {
+      "tarih": "2026-03-04",
+      "saat": "07:46",
+      "m1_m2_dk": 2,
+      "m1_stop_saat": 0.385,
+      "m2_stop_saat": 0.252
+    },
+    {
+      "tarih": "2026-03-26",
+      "saat": "07:40",
+      "m1_m2_dk": 29,
+      "m1_stop_saat": 0.0,
+      "m2_stop_saat": 0.0
+    },
+    {
+      "tarih": "2026-03-27",
+      "saat": "07:41",
+      "m1_m2_dk": 2,
+      "m1_stop_saat": 0.318,
+      "m2_stop_saat": 0.251
+    },
+    {
+      "tarih": "2026-04-14",
+      "saat": "07:34",
+      "m1_m2_dk": 13,
+      "m1_stop_saat": 0.0,
+      "m2_stop_saat": 0.268
+    }
+  ],
+  "atif_analizi": {
+    "yontem": "±90 dk pencere, olay-seviyesi stoppage atfı",
+    "delta_m1_saat_olay": 0,
+    "delta_m2_saat_olay": 0.0771,
+    "dogrudan_etkisi": "Küçük — cascade alarmı kısa süreli, stoppage_slice büyük kayıp göstermiyor",
+    "asil_deger": "Sistemik risk tespiti + operatör müdahale maliyeti + düşük maliyet fix"
+  },
+  "sistemik_deger": {
+    "katman_1_operatör": "10.5 olay/yıl × 20 dk = 210 dk/yıl operatör kaybı",
+    "katman_2_frekans": "7 ay'da 7 olay → artış riski",
+    "katman_3_fix": "Tek hava regülatörü bakımı → hem M1 hem M2 korunur"
+  },
+  "finansal_kopru": {
+    "yillik_olay": 10.5,
+    "operator_kayip_saat_yil": 3.5,
+    "operator_maliyet_TL": 420,
+    "bakim_maliyeti_TL": 3000,
+    "net_tasarruf_TL": -2580,
+    "geri_odeme_ay": 85.7,
+    "VARSAYIM": {
+      "m2_es_operatör_müdahale_dk": 20,
+      "operatör_saat_maliyeti_TL": 120,
+      "bakim_maliyeti_TL": 3000,
+      "yillik_frekans": 10.5
+    },
+    "UYARI": "Tamamen varsayımsal"
+  },
+  "delta_oee_m2": {
+    "A_once": 0.7628,
+    "A_sonra": 0.7631,
+    "OEE_once": 0.759,
+    "OEE_sonra": 0.759,
+    "delta_OEE": 0.0003,
+    "not": "ΔOEE sembolik — cascade asıl değeri operatör maliyeti ve sistemik risk"
+  }
+}
