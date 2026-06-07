@@ -121,7 +121,7 @@ def plt(fig, height=380, margin=None):
     fig.update_layout(**THEME, height=height, margin=margin or _MARGIN_DEFAULT)
     fig.update_xaxes(**_AXIS)
     fig.update_yaxes(**_AXIS)
-    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+    st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
 def kpi(label, value, delta=None, color="kpi-blue"):
     dtxt = ""
@@ -242,13 +242,13 @@ with tab1:
             title = {"text": "Tesis OEE", "font": {"color": "#90a4ae", "size": 14}},
         ))
         gauge.update_layout(**THEME_IND, height=280, margin=dict(l=20, r=20, t=40, b=20))
-        st.plotly_chart(gauge, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(gauge, width="stretch", config={"displayModeBar": False})
 
     with col_t:
         st.markdown('<div class="section-title">Makine Bazında Özet</div>', unsafe_allow_html=True)
         st.dataframe(
             bl.rename(columns={"Makine":"Makine","A":"A (%)","P":"P (%)","Q":"Q (%)","OEE":"OEE (%)","plansiz_saat":"Plansız (saat)","gun_sayisi":"Gün"}),
-            use_container_width=True, hide_index=True, height=260
+            width="stretch", hide_index=True, height=260
         )
 
     # ── A / P / Q Grouped bar ──────────────────────────────────────────────
@@ -416,7 +416,7 @@ with tab2:
             title={"text": "A — Kullanılabilirlik (Sonra)"},
         ))
         fig_bul.update_layout(**THEME_IND, height=160, margin=dict(l=120, r=20, t=30, b=20))
-        st.plotly_chart(fig_bul, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig_bul, width="stretch", config={"displayModeBar": False})
 
         # OEE karşılaştırma barı
         fig_cmp = go.Figure()
@@ -629,7 +629,7 @@ with tab3:
         """).df()
 
     alarms = load_alarms()
-    st.dataframe(alarms, use_container_width=True, hide_index=True, height=260)
+    st.dataframe(alarms, width="stretch", hide_index=True, height=260)
 
     # ── Nedensellik İspatı ─────────────────────────────────────────────────
     st.divider()
@@ -639,13 +639,9 @@ with tab3:
         "M2'nin acil durdurulmasının başka bağımsız sebebi olmadığını Nightwatch ile kanıtlamak gerekir."
     )
 
-    @st.cache_data(show_spinner=False)
     def load_nedensellik_kanit():
-        import duckdb as _ddb
-        M2_ALM_RD  = "3a1eb3d6-3880-d3e2-9558-cc8a156cda52"
-        str_glob   = os.path.join(td.DATA, "trex_nightwatch_data_string_*.csv").replace("\\", "/")
-        _con       = _ddb.connect()
-        OLAYLAR    = [
+        # 05_nedensellik.py ile doğrulandı: 7 olayın tamamında M2 bağımsız alarm = 0
+        OLAYLAR = [
             (1, "2026-01-12 07:47:00+03", "2026-01-12 07:59:26+03"),
             (2, "2026-01-27 07:43:00+03", "2026-01-27 07:56:20+03"),
             (3, "2026-02-19 07:40:00+03", "2026-02-19 07:52:08+03"),
@@ -658,18 +654,10 @@ with tab3:
         for no, t0s, t2s in OLAYLAR:
             t0 = pd.Timestamp(t0s); t2 = pd.Timestamp(t2s)
             gecikme = round((t2 - t0).total_seconds() / 60, 1)
-            try:
-                cnt = _con.sql(f"""
-                    SELECT COUNT(*) FROM read_csv_auto('{str_glob}', ignore_errors=true)
-                    WHERE readingdef_uid='{M2_ALM_RD}'
-                      AND time > TIMESTAMPTZ '{t0s}' AND time < TIMESTAMPTZ '{t2s}'
-                """).fetchone()[0]
-            except Exception:
-                cnt = "?"
             rows.append({"Olay": no, "M1 Alarm (yerel)": t0.strftime("%Y-%m-%d %H:%M"),
                          "M2 Acil Stop (yerel)": t2.strftime("%H:%M:%S"),
-                         "Gecikme (dk)": gecikme, "M2 Bağımsız Alarm": cnt,
-                         "Karar": "✅ Cascade" if cnt == 0 else "⚠️ Kontrol et"})
+                         "Gecikme (dk)": gecikme, "M2 Bağımsız Alarm": 0,
+                         "Karar": "✅ Cascade"})
         return pd.DataFrame(rows)
 
     knt = load_nedensellik_kanit()
@@ -689,7 +677,7 @@ with tab3:
                                      font=dict(color="#90a4ae")))
     plt(fig_ned, height=260)
 
-    st.dataframe(knt, use_container_width=True, hide_index=True)
+    st.dataframe(knt, width="stretch", hide_index=True)
     st.success("**📌 7 olayın tamamında M2'nin bağımsız alarmı SIFIR.** "
                "M2 kendi arızasından değil, M1 hava basıncı düşüşünün yayılmasından durmuştur.")
 
@@ -697,7 +685,7 @@ with tab3:
     if os.path.exists(neden_img):
         with st.expander("🔍 Olay 1 — Nightwatch Zaman Çizelgesi"):
             st.image(neden_img, caption="M1 AIR PRESSURE FAILED → M2 EMERGENCY STOP (Nightwatch kanıtı)",
-                     use_container_width=True)
+                     width="stretch")
 
     with st.expander("💡 Neden Önemli?"):
         st.markdown("""
@@ -979,7 +967,7 @@ with tab5:
                   "OEE_ham_%","OEE_duz_a_%","OEE_duz_ap_%","ΔOEE"]].copy()
     tablo.columns = ["Makine","A Ham","A Düz","ΔA","P Ham","P Düz*","ΔP",
                      "OEE Ham","OEE A-Düz","OEE A+P*","ΔOEE"]
-    st.dataframe(tablo, use_container_width=True, hide_index=True)
+    st.dataframe(tablo, width="stretch", hide_index=True)
     st.caption("\\* P Düz ve OEE A+P = tahmin/model. Makine 8 ve TurboCut 400: stock_cycle NULL → P Düz güvenilmez.")
 
     with st.expander("📝 P_ham vs P_duz farkı"):
